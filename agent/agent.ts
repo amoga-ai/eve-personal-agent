@@ -11,4 +11,9 @@ const openrouter = createOpenAICompatible({
 export default defineAgent({
   model: openrouter("qwen/qwen3.6-flash"),
   modelContextWindowTokens: 128_000,
+  experimental: {
+    workflow: {
+      world: "@workflow/world-postgres",
+    },
+  },
 });
